@@ -2,9 +2,8 @@
 
 Representative-volume-element simulations of time-dependent piezo- and
 flexoelectric response in elastomers built from two populations of
-viscoelastic strands. The code accompanies the manuscript *Visco-piezo-
-electricity and visco-flexoelectricity in soft polymer networks* and
-reproduces every numerical figure in it.
+viscoelastic strands. The code accompanies the manuscript *Temporary Piezoelectricity and Flexoelectricity in Viscoelastic Polymer Networks* and
+reproduces the simulation data and associated figures.
 
 The physical claim the code supports is that a centrosymmetric network can be
 made piezoelectric by a **kinetic** asymmetry rather than a crystallographic
@@ -17,14 +16,14 @@ behavior and the cell acquires a frequency-dependent polarization response.
 
 | File | Role |
 |---|---|
-| `coarsening_rve.py` | The model. One RVE, one loading protocol, one trajectory. Importable and runnable from the command line. |
-| `rve_studies.py` | The paper. Six parameter studies built on `coarsening_rve.py`, each producing a publication figure and its data file. |
+| `coarsening_rve.py` | The model. Importable and runnable from the command line. |
+| `rve_studies.py` | Six parameter studies built on `coarsening_rve.py`, each producing a publication figure and its data file. |
 
 ---
 
 ## Requirements
 
-Python 3.8 or later with NumPy and Matplotlib. Nothing else.
+Python 3.8 or later with NumPy and Matplotlib.
 
 ```bash
 pip install numpy matplotlib
@@ -88,15 +87,9 @@ strands through
   stiffness.
 
 Together `k_top = k_ref / m` and `tau_top = d m tau_ref`. The two limits that
-matter are `d = 1, m > 1` (**segmental coarsening**: stiffness contrast) and
+matter are `d = 1, m > 1` (**segmental coarsening**: stiffness and relaxation contrast) and
 `m = 1, d > 1` (the **sluggish** design: matched stiffness, asymmetric
-dissipation).
-
-> **A note on terminology.** The sluggish design is a *longitudinal
-> quadrupole*, and the manuscript introduces it that way. In the code and in
-> the output filenames it is called `sluggish` throughout, because bare
-> "quadrupole" is reserved in the paper for the network multipole tensor of
-> the formal theory, which is a different object.
+relaxation).
 
 **Boundary condition.** Affine Dirichlet on *every* strand end,
 `x_end(t) = F(t) X_a`, with `F = diag(lam^-1/2, lam^-1/2, lam)` so that
@@ -201,15 +194,8 @@ level, the in-phase amplitude `a_in` (reactive) and the quadrature amplitude
 python rve_studies.py --study all --outdir figures
 ```
 
-Runtime is a few minutes on a laptop; the frequency sweep dominates. The run is
-deterministic — there is no stochastic forcing — so the figures are
-bit-reproducible for a given NumPy version.
-
 ---
 
 ## Citation
 
-> M. Grasinger et al., *Visco-piezoelectricity and visco-flexoelectricity in
-> soft polymer networks* (in preparation).
-
-Please cite the paper if you use this code.
+> Pradeep Sharma and Matthew Grasinger, *Temporary Piezoelectricity and Flexoelectricity in Viscoelastic Polymer Networks* (in review).
